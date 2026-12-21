@@ -1,3 +1,4 @@
+
 package pk.edu.comsats.csc418;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,6 +32,24 @@ class CalculatorTest {
 
     @Test
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+        assertThrows(IllegalArgumentException.class,
+                () -> calc.divide(1, 0));
+    }
+
+    // Personalised score tests
+
+    @Test
+    void scoreWithInputFive() {
+        assertEquals(37, calc.score(5));
+    }
+
+    @Test
+    void scoreWithInputTen() {
+        assertEquals(62, calc.score(10));
+    }
+
+    @Test
+    void scoreWithInputZero() {
+        assertEquals(12, calc.score(0));
     }
 }

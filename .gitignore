@@ -1,0 +1,8 @@
+
+target/
+.tools/
+java
+java.cmd
+mvn
+mvn.cmd
+*.log

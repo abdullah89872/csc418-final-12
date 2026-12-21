@@ -1,3 +1,4 @@
+
 package pk.edu.comsats.csc418;
 
 import com.sun.net.httpserver.HttpExchange;
@@ -28,7 +29,9 @@ public class App {
         server.createContext("/multiply", ex -> calc(ex, "multiply"));
         server.createContext("/divide", ex -> calc(ex, "divide"));
         server.createContext("/metrics", App::metrics);
-        // TODO (R1): add the /score endpoint with your personal formula
+
+        // R1: Personalised score endpoint
+        server.createContext("/score", App::score);
 
         server.start();
         System.out.println("ShopCalc running on port 8080");
@@ -49,6 +52,31 @@ public class App {
             send(ex, path, 200, r + "\n");
         } catch (RuntimeException e) {
             send(ex, path, 400, "Error: " + e.getMessage() + "\n");
+        }
+    }
+
+    // R1: Calculates personalised score using formula 5x + 12
+    private static void score(HttpExchange ex) throws IOException {
+        try {
+            Map<String, String> q =
+                    query(ex.getRequestURI().getRawQuery());
+
+            String value = q.get("x");
+
+            if (value == null || value.trim().isEmpty()) {
+                send(ex, "/score", 400,
+                        "Error: Missing x parameter\n");
+                return;
+            }
+
+            int x = Integer.parseInt(value.trim());
+            int result = CALC.score(x);
+
+            send(ex, "/score", 200, result + "\n");
+
+        } catch (NumberFormatException e) {
+            send(ex, "/score", 400,
+                    "Error: x must be a valid integer\n");
         }
     }
 
